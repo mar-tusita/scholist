@@ -17,6 +17,7 @@
 - `CLAUDE.md`：変更の種類ごとに更新すべき節の対応表（「変更時に更新するドキュメント」）を追加
 - `.github/workflows/release-asset.yml`：template zip に `docs/` を含めるよう更新
 - `extras/sync-from-scholist.yml`：sync 対象に `docs/` を追加 — **手動更新が必要**：[更新手順](docs/update.md)
+- タスク管理を `TODO.md` から GitHub Issues に移行（#2・#3）。`TODO.md` を削除し、`CLAUDE.md` に「タスク管理」節を追加、README の削除可能ファイル一覧から `TODO.md` を除去
 
 ## [0.6.1] - 2026-06-05
 

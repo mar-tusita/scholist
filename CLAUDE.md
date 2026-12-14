@@ -619,7 +619,7 @@ ID タグ不在時は `ris-import-N` を自動割当て。外部依存なし（�
 
 - トリガー：`v*` タグ push、および `workflow_dispatch`（タグ指定）
 - 処理：開発ファイルを除いた `scholist-vX.Y.Z-template.zip` を生成し GitHub Release にアタッチ
-- 除外対象：`tests/`・`requirements-dev.txt`・`.github/workflows/test.yml`・`CLAUDE.md`・`.markdownlint.json`・`TODO.md`
+- 除外対象：`tests/`・`requirements-dev.txt`・`.github/workflows/test.yml`・`CLAUDE.md`・`.markdownlint.json`
 - `extras/sync-from-scholist.yml` を `.github/workflows/sync-from-scholist.yml` として zip に同梱
 
 ---
@@ -699,6 +699,15 @@ data/
 files/
 CHANGELOG.md
 ```
+
+---
+
+## タスク管理
+
+実装予定の機能・改善項目は GitHub Issues（`mar-tusita/scholist`）で管理する（TODO.md は使わない）。
+
+- 種別はラベルで分ける（`enhancement`・`bug`・`documentation` 等）。優先度・難度は本文に書く
+- 完了したら commit メッセージの `Fixes #N` で閉じ、変更内容は CHANGELOG の `[Unreleased]` に記録する
 
 ---
 

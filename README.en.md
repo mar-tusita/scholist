@@ -46,7 +46,6 @@ requirements-dev.txt
 .github/workflows/test.yml
 .markdownlint.json
 CLAUDE.md
-TODO.md
 extras/
 ```
 
