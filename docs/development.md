@@ -66,8 +66,11 @@ python build.py
 `build.yml` または `extras/sync-from-scholist.yml` を変更したときは、CHANGELOG にユーザーへの手動更新通知を必ず明記する。
 
 ```markdown
-- `.github/workflows/build.yml` を更新 — **手動更新が必要**：[docs/update.md](docs/update.md)
-- `extras/sync-from-scholist.yml` を更新 — **手動更新が必要**：[docs/update.md](docs/update.md)
+- `.github/workflows/build.yml` を更新 — **手動更新が必要**：[docs/update.md](https://github.com/mar-tusita/scholist/blob/main/docs/update.md)
+- `extras/sync-from-scholist.yml` を更新 — **手動更新が必要**：[docs/update.md](https://github.com/mar-tusita/scholist/blob/main/docs/update.md)
 ```
+
+CHANGELOG のリンクは `https://github.com/mar-tusita/scholist/blob/main/...` の絶対 URL で書く。
+該当バージョンの節がそのまま GitHub Release のリリースノートになり、`docs/update.md` のような相対リンクはリリースのページでは切れるため。
 
 これらのファイルは sync ワークフローで自動配布されないため、ユーザーが気づかずに古いバージョンのまま使い続けるリスクがある。リリースノート（= CHANGELOG の該当バージョン節）に書いておくことで、GitHub Release 上でも周知できる。
