@@ -105,7 +105,7 @@ entries:
 | `misc` | Article, commentary, etc. |
 | `other` | Other |
 
-For per-type field details, see the data schema section in [CLAUDE.md](CLAUDE.md).
+For per-type fields, the structure of `source` and the checks run at build time, see **[docs/en/schema.md](docs/en/schema.md)**.
 
 Common optional fields available for all types:
 

@@ -19,6 +19,12 @@
 ```text
 publications/
 ├── CLAUDE.md                        # 本ファイル
+├── docs/                            # 利用者向けの詳細ドキュメント（英語版は docs/en/）
+│   ├── schema.md                    # データスキーマ（publications.yaml の書き方）
+│   ├── import.md                    # インポート CLI
+│   ├── deployment.md                # ビルド・デプロイ
+│   ├── update.md                    # upstream sync
+│   └── development.md               # 開発者向け
 ├── data/
 │   ├── publications.yaml            # 業績データ本体
 │   └── config.yaml                  # 表示設定（著者ハイライト等）
@@ -92,200 +98,9 @@ base_url: ""
 
 ### `data/publications.yaml`
 
-全エントリは `entries:` キーの下にリストで記述する。
-
-#### 共通フィールド（全種別）
-
-| フィールド | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `id` | string | ✅ | 一意ID（手動命名、自由形式） |
-| `type` | enum | ✅ | 種別（下記10種） |
-| `title` | string | △ | 日本語タイトル（`title_en` と少なくとも一方必須） |
-| `title_en` | string | △ | 英語タイトル（`title` と少なくとも一方必須） |
-| `authors` | list[string] | ✅ | 著者リスト（順序を保持） |
-| `date` | string | | 発表日・公開日（`YYYY-MM-DD` または `YYYY-MM`） |
-| `registered_at` | string | | エントリ登録日（`YYYY-MM-DD`） |
-| `organization` | string | | 学会名・組織名 |
-| `presenter` | string | | 登壇者（会議・講演の場合） |
-| `files` | list | | 添付ファイルリスト（下記参照） |
-| `url` | string | | DOI または外部URL |
-| `abstract` | string | | アブストラクト（詳細ページに表示、BibTeX に出力、OGP の og:description に優先使用） |
-| `language` | string | | 言語コード（ISO 639-1: `ja`、`en` 等）。Hayagriva エクスポート時のタイトル選択に使用 |
-| `note` | string | | 備考 |
-
-`files` の各要素：
-```yaml
-files:
-  - label: "発表スライド"
-    path: "files/2024-conf-001-slides.pdf"   # files/ 以下への相対パス
-  - label: "論文PDF"
-    url: "https://example.com/paper.pdf"     # 外部URLの場合
-```
-
-#### 種別（`type`）の定義
-
-```text
-conference  国内会議・国際会議
-journal     国内論文誌・国際論文誌
-talk        講演
-patent      特許
-award       受賞
-book        書籍
-thesis      学位論文（学士・修士・博士）
-report      技術レポート
-misc        解説等
-other       その他
-```
-
-#### 種別固有フィールド
-
-**`conference`（国内会議・国際会議）**
-
-| フィールド | 型 | 説明 |
-| --- | --- | --- |
-| `scope` | enum | `domestic`（国内）/ `international`（国際） |
-| `invited` | bool | 招待講演か |
-| `reviewed` | bool | 査読有りか |
-| `venue` | string | 会議名 |
-| `venue_abbr` | string | 略称（例: `IPSJ`） |
-| `location` | string | 開催地 |
-| `source` | object | 出典情報（下記） |
-
-`source` の構造（conference）:
-```yaml
-source:
-  proceedings: "情報処理学会第86回全国大会講演論文集"
-  pages: "1-123 -- 1-124"
-```
-
-**`journal`（国内論文誌・国際論文誌）**
-
-| フィールド | 型 | 説明 |
-| --- | --- | --- |
-| `scope` | enum | `domestic` / `international` |
-| `reviewed` | bool | 査読有りか |
-| `paper_type` | enum | `full`（フルペーパー）/ `short`（ショートペーパー） |
-| `source` | object | 出典情報（下記） |
-
-`source` の構造（journal）:
-```yaml
-source:
-  journal_name: "情報処理学会論文誌"
-  volume: 67
-  number: 4
-  pages: "111-122"
-  doi: "10.1234/ipsj.67.111"
-```
-
-**`talk`（講演）**
-
-| フィールド | 型 | 説明 |
-| --- | --- | --- |
-| `invited` | bool | 招待講演か |
-| `venue` | string | 講演場所・イベント名 |
-| `location` | string | 開催地 |
-| `source` | object | `description: "自由記述"` |
-
-**`patent`（特許）**
-
-`source` の構造:
-```yaml
-source:
-  patent_number: "特許第1234567号"
-  country: "JP"
-  status: granted   # applied（出願）/ granted（登録）
-```
-
-**`award`（受賞）**
-
-`source` の構造:
-```yaml
-source:
-  award_name: "優秀論文賞"
-  org_giving_award: "情報処理学会"
-```
-
-**`book`（書籍）**
-
-`source` の構造:
-```yaml
-source:
-  publisher: "オーム社"
-  isbn: "978-4-274-XXXXX-X"
-  editors:
-    - "編者 太郎"
-  chapter: "第3章"
-  pages: "45-89"
-```
-
-**`thesis`（学位論文）**
-
-| フィールド | 型 | 説明 |
-| --- | --- | --- |
-| `source` | object | 出典情報（下記） |
-
-`source` の構造:
-```yaml
-source:
-  institution: "○○大学大学院"
-  degree: doctoral   # bachelor（学士）/ master（修士）/ doctoral（博士）
-```
-
-BibTeX マッピング：`doctoral` → `@phdthesis`、`master` → `@mastersthesis`、`bachelor` → `@misc`
-
-**`report`（技術レポート）**
-
-| フィールド | 型 | 説明 |
-| --- | --- | --- |
-| `source` | object | 出典情報（下記） |
-
-`source` の構造:
-```yaml
-source:
-  institution: "○○大学情報学研究科"
-  number: "TR-2024-001"
-```
-
-BibTeX マッピング：`@techreport`
-
-**`misc`（解説等）・`other`（その他）**
-
-`source` の構造:
-```yaml
-source:
-  description: "自由記述（誌名・媒体名など）"
-```
-
-#### YAMLサンプルエントリ
-
-```yaml
-entries:
-  - id: "yamada-2024-ipsj-example"
-    type: conference
-    title: "サンプル論文タイトル"
-    title_en: "Sample Paper Title"
-    authors:
-      - "山田 太郎"
-      - "鈴木 花子"
-    date: "2024-03-15"
-    registered_at: "2024-03-20"
-    organization: "情報処理学会"
-    presenter: "山田 太郎"
-    scope: domestic
-    invited: false
-    reviewed: false
-    venue: "情報処理学会 第86回全国大会"
-    venue_abbr: "IPSJ"
-    location: "東京"
-    source:
-      proceedings: "情報処理学会第86回全国大会講演論文集"
-      pages: "1-1 -- 1-2"
-    files:
-      - label: "発表スライド"
-        path: "files/yamada-2024-ipsj-example-slides.pdf"
-    url: "https://doi.org/xxxx"
-    note: ""
-```
+共通フィールド・種別・種別固有フィールド（`source` の構造）・エントリの例・ビルド時のチェックは、
+利用者向けの **`docs/schema.md`**（英語版 `docs/en/schema.md`）に書く。ここには二重に書かない。
+スキーマを変えたら `docs/schema.md`・`docs/en/schema.md` を直す。
 
 ---
 
@@ -650,7 +465,7 @@ server {
 
 | 変更の種類 | 更新すべき節 |
 | --- | --- |
-| データスキーマ（種別・フィールド・バリデーション） | 共通フィールド・種別の定義・種別固有フィールド・各型マッピング（BibTeX/Hayagriva/RIS/CSL-JSON） |
+| データスキーマ（種別・フィールド・バリデーション） | `docs/schema.md`・`docs/en/schema.md`（CLAUDE.md の外）・`build.py` の仕様（バリデーション）・エクスポート機能・各型マッピング（BibTeX/Hayagriva/RIS/CSL-JSON） |
 | 表示・UX 機能（ページネーション・OGP・ナビ等） | 機能仕様（一覧ページ・詳細ページ） |
 | 新しいツール・スクリプト追加 | ディレクトリ構成・新節（仕様説明） |
 | `build.py` の処理ステップ変更 | `build.py` の仕様（処理手順の番号まで確認） |

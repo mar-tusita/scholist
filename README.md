@@ -107,7 +107,7 @@ entries:
 | `misc` | 解説等 |
 | `other` | その他 |
 
-種別ごとの詳細フィールドは [CLAUDE.md](CLAUDE.md) のデータスキーマ節を参照してください。
+種別ごとの詳細フィールド・`source` の構造・ビルド時のチェックは **[docs/schema.md](docs/schema.md)** を参照してください。
 
 全種別で使える主な任意フィールド：
 
