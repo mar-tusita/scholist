@@ -18,6 +18,7 @@
 - `.github/workflows/release-asset.yml`：template zip に `docs/` を含めるよう更新
 - `extras/sync-from-scholist.yml`：sync 対象に `docs/` を追加 — **手動更新が必要**：[更新手順](docs/update.md)
 - `docs/schema.md` / `docs/en/schema.md` を追加：`publications.yaml` のデータスキーマ（共通フィールド・種別・種別固有フィールド・エントリの例・ビルド時のチェック）を `CLAUDE.md` から移した。README の案内先を `CLAUDE.md` から `docs/schema.md` に変更（#1：`CLAUDE.md` は template zip に含まれず、利用者の手元ではリンクが切れていた）
+- リリース手順（`docs/development.md`・`docs/en/development.md`・`release-asset.yml` のコメント）の CHANGELOG 見出しの書き方を `[vX.Y.Z]` から `[X.Y.Z]` に訂正（ワークフローは `v` なしの見出しから Release Notes を取り出す）
 - タスク管理を `TODO.md` から GitHub Issues に移行（#2・#3）。`TODO.md` を削除し、`CLAUDE.md` に「タスク管理」節を追加、README の削除可能ファイル一覧から `TODO.md` を除去
 
 ## [0.6.1] - 2026-06-05

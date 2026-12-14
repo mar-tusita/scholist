@@ -1,6 +1,6 @@
 # リリース手順：
 #   1. pyproject.toml のバージョンを更新
-#   2. CHANGELOG.md の [Unreleased] を [vX.Y.Z] に確定
+#   2. CHANGELOG.md の ## [Unreleased] を ## [X.Y.Z] - YYYY-MM-DD に確定（v は付けない）
 #   3. git commit && git push origin main
 #   4. git tag vX.Y.Z && git push origin vX.Y.Z
 #      → このワークフローが自動起動し、CHANGELOG.md から Release Notes を抽出して

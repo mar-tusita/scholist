@@ -42,7 +42,8 @@ python build.py
 ## リリース手順
 
 1. `pyproject.toml` のバージョンを更新する
-2. `CHANGELOG.md` の `[Unreleased]` を `[vX.Y.Z] - YYYY-MM-DD` に確定する
+2. `CHANGELOG.md` の `## [Unreleased]` を `## [X.Y.Z] - YYYY-MM-DD` に確定し、その上に空の `## [Unreleased]` を作る
+   （見出しに `v` を付けない。`release-asset.yml` は `## [X.Y.Z]` の節を Release Notes として取り出す）
 3. コミット・push する
 
    ```bash

@@ -42,7 +42,8 @@ Open `public/index.html` in a browser to verify behavior.
 ## Release procedure
 
 1. Update the version in `pyproject.toml`
-2. Finalize the `[Unreleased]` section in `CHANGELOG.md` as `[vX.Y.Z] - YYYY-MM-DD`
+2. Rename `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD` and add an empty `## [Unreleased]` above it
+   (no `v` in the heading: `release-asset.yml` extracts the `## [X.Y.Z]` section as the release notes)
 3. Commit and push:
 
    ```bash
