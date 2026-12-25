@@ -109,6 +109,18 @@ entries:
 
 種別ごとの詳細フィールド・`source` の構造・ビルド時のチェックは **[docs/schema.md](docs/schema.md)** を参照してください。
 
+研究会の発表（信学技報・情報処理学会研究報告など）は、`conference` の `source` に巻（`volume`）・号（`number`）・報告番号（`report_number`）を分けて書けます。
+詳細ページの表示と各エクスポート形式に反映されます。`proceedings` にまとめて書いてもかまいません。
+
+```yaml
+source:
+  proceedings: "信学技報"
+  volume: 126
+  number: 282
+  report_number: "SS2026-37"
+  pages: "1-6"
+```
+
 全種別で使える主な任意フィールド：
 
 | フィールド | 説明 |

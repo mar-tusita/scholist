@@ -107,6 +107,18 @@ entries:
 
 For per-type fields, the structure of `source` and the checks run at build time, see **[docs/en/schema.md](docs/en/schema.md)**.
 
+For workshop reports (e.g. IEICE Technical Reports, IPSJ SIG Technical Reports), the `source` of a `conference` entry can hold the volume (`volume`), issue (`number`) and report number (`report_number`) as separate fields.
+They appear on the detail page and in every export format. Writing them all in `proceedings` also works.
+
+```yaml
+source:
+  proceedings: "IEICE Technical Report"
+  volume: 126
+  number: 282
+  report_number: "SS2026-37"
+  pages: "1-6"
+```
+
 Common optional fields available for all types:
 
 | Field | Description |

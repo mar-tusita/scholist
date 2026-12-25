@@ -25,6 +25,7 @@
 
 - CHANGELOG の相対リンク（`docs/update.md`）を絶対 URL に修正。GitHub Release のリリースノートでリンクが切れていた。`docs/development.md` に、CHANGELOG のリンクは絶対 URL で書くことを追記
 - `docs/schema.md` / `docs/en/schema.md`：`conference` の `source` のフィールド表と、研究会の発表の書き方の例を追加
+- `README.md` / `README.en.md`：「業績データの編集」に、研究会の発表の巻・号・報告番号の書き方を追加
 - `docs/development.md` / `docs/en/development.md`：`static/export.js` のテスト（`tests/js/`）の実行方法を追記
 
 ### テスト
