@@ -148,6 +148,7 @@ base_url: ""
 ### 詳細ページ（`public/entries/<id>/index.html`）
 
 - 全フィールドを整形して表示（アブストラクトも表示）
+  - conference の `source.volume` / `source.number` は「巻・号」行（`Vol.X, No.Y`、片方だけでも表示）、`source.report_number` は「報告番号」行に表示
 - 添付ファイルへのリンク（`files/` 内のパスは相対パスで解決）
 - 外部URL（DOI等）へのリンク
 - 著者ハイライト：`config.yaml` の `highlight_authors` リストと照合し、一致する著者名に `highlight_style` を適用
@@ -191,8 +192,9 @@ BibTeXのフィールドマッピング（主要なもの）：
 | `authors` | `author`（` and ` で結合） |
 | `date` の年部分 | `year` |
 | `source.journal_name` | `journal` |
-| `source.volume` | `volume` |
-| `source.number` | `number` |
+| `source.volume` | `volume`（journal・conference のみ。数字だけならそのまま、それ以外は `{}` で囲む） |
+| `source.number` | `number`（journal・conference は同上、report は報告番号として `{}` で囲む） |
+| `source.report_number`（conference） | `note` の先頭に追記（既存の `note` とは `; ` でつなぐ） |
 | `source.pages` | `pages` |
 | `source.doi` | `doi` |
 | `source.proceedings` | `booktitle` |
@@ -205,7 +207,7 @@ BibTeXのフィールドマッピング（主要なもの）：
 
 | scholist 種別 | Hayagriva 型 | 備考 |
 | --- | --- | --- |
-| `conference` | `article` + `proceedings` parent | `source.proceedings` を parent title に |
+| `conference` | `article` + `proceedings` parent | `source.proceedings` を parent title に。`volume` → `parent.volume`、`number` → `parent.issue`、`report_number` → `parent.serial-number.serial` |
 | `journal` | `article` + `periodical` parent | 巻・号は parent に |
 | `book` | `book` / `chapter` | `source.chapter` or `source.pages` があれば `chapter` |
 | `thesis` | `thesis` | `source.degree` → `genre`、`source.institution` → `organization` |
@@ -222,7 +224,7 @@ BibTeXのフィールドマッピング（主要なもの）：
 | scholist 種別 | RIS `TY` | 備考 |
 | --- | --- | --- |
 | `journal` | `JOUR` | |
-| `conference` | `CONF` | |
+| `conference` | `CONF` | `source.volume` → `VL`、`source.number` → `IS`、`source.report_number` → `M1` |
 | `book` | `BOOK` / `CHAP` | `source.chapter` or `source.pages` があれば `CHAP` |
 | `thesis` | `THES` | `source.degree` → `M1`（"Doctoral dissertation" 等） |
 | `report` | `RPRT` | |
@@ -237,7 +239,7 @@ BibTeXのフィールドマッピング（主要なもの）：
 | scholist 種別 | CSL `type` | 備考 |
 | --- | --- | --- |
 | `journal` | `article-journal` | |
-| `conference` | `paper-conference` | |
+| `conference` | `paper-conference` | `source.volume` → `volume`、`source.number` → `issue`、`source.report_number` → `number` |
 | `book` | `book` / `chapter` | `source.chapter` or `source.pages` があれば `chapter` |
 | `thesis` | `thesis` | `source.degree` → `genre` |
 | `report` | `report` | |
@@ -259,7 +261,7 @@ BibTeXのフィールドマッピング（主要なもの）：
 | 種別 | 出典部の構成 |
 | --- | --- |
 | `journal` | 誌名, Vol.X, No.Y, pp.P1-P2 |
-| `conference` | 論文集名（または会議名）, 開催地, pp.P1-P2 |
+| `conference` | 論文集名（または会議名）, Vol.X, No.Y, 報告番号, 開催地, pp.P1-P2 |
 | `talk` | 説明（または会場名）, 開催地 |
 | `thesis` | 学位種別（博士論文等）, 機関名 |
 | `report` | Technical Report 番号, 機関名 |
@@ -429,6 +431,7 @@ ID タグ不在時は `ris-import-N` を自動割当て。外部依存なし（�
 
 - トリガー：`main` ブランチへの push / PR
 - 処理：`pip install -r requirements-dev.txt` → `pytest -v`
+- `static/export.js` のテスト（`tests/js/*.test.js`、Node 標準の `node:test`）は `tests/test_export_js.py` から実行される。`node` がない環境では skip（ubuntu-latest には node がある）
 
 ### `release-asset.yml`（リリース asset 生成）
 

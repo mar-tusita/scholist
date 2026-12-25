@@ -16,6 +16,17 @@ const TYPE_MAP = {
   report:     'techreport',
 };
 
+// 値が書かれているか（未定義・null・空文字は「なし」）
+function _present(v) {
+  return v !== undefined && v !== null && String(v).trim() !== '';
+}
+
+// BibTeX の値：数字だけならそのまま、それ以外は {} で囲む
+function _bibValue(v) {
+  const s = String(v);
+  return /^\d+$/.test(s) ? s : '{' + s + '}';
+}
+
 function entryToBibtex(entry) {
   let bibtype;
   if (entry.type === 'thesis') {
@@ -40,8 +51,10 @@ function entryToBibtex(entry) {
 
   const src = entry.source || {};
   if (src.journal_name) fields.push(['journal', '{' + src.journal_name + '}']);
-  if (src.volume !== undefined) fields.push(['volume', String(src.volume)]);
-  if (src.number !== undefined) fields.push(['number', String(src.number)]);
+  if (entry.type === 'journal' || entry.type === 'conference') {
+    if (_present(src.volume)) fields.push(['volume', _bibValue(src.volume)]);
+    if (_present(src.number)) fields.push(['number', _bibValue(src.number)]);
+  }
   if (src.pages) fields.push(['pages', '{' + src.pages + '}']);
   if (src.doi) fields.push(['doi', '{' + src.doi + '}']);
   if (src.proceedings) fields.push(['booktitle', '{' + src.proceedings + '}']);
@@ -54,7 +67,10 @@ function entryToBibtex(entry) {
   if (entry.type === 'report' && src.number) fields.push(['number', '{' + src.number + '}']);
   if (entry.organization) fields.push(['organization', '{' + entry.organization + '}']);
   if (entry.url) fields.push(['url', '{' + entry.url + '}']);
-  if (entry.note) fields.push(['note', '{' + entry.note + '}']);
+  const notes = [];
+  if (entry.type === 'conference' && _present(src.report_number)) notes.push(String(src.report_number));
+  if (entry.note) notes.push(entry.note);
+  if (notes.length) fields.push(['note', '{' + notes.join('; ') + '}']);
 
   const body = fields.map(([k, v]) => '  ' + k + ' = ' + v).join(',\n');
   return '@' + bibtype + '{' + key + ',\n' + body + '\n}';
@@ -94,11 +110,15 @@ function entryToHayagriva(entry) {
     case 'conference':
       obj.type = 'article';
       if (src.pages) obj['page-range'] = src.pages;
-      if (src.proceedings || entry.organization || entry.location) {
+      if (src.proceedings || entry.organization || entry.location ||
+          _present(src.volume) || _present(src.number) || _present(src.report_number)) {
         const parent = { type: 'proceedings' };
         if (src.proceedings) parent.title = src.proceedings;
         if (entry.organization) parent.organization = entry.organization;
         if (entry.location) parent.location = entry.location;
+        if (_present(src.volume)) parent.volume = src.volume;
+        if (_present(src.number)) parent.issue = src.number;
+        if (_present(src.report_number)) _addSerialNumber(parent, 'serial', String(src.report_number));
         obj.parent = parent;
       } else if (entry.venue) {
         obj.note = entry.venue;
@@ -111,8 +131,8 @@ function entryToHayagriva(entry) {
       if (src.doi) _addSerialNumber(obj, 'doi', src.doi);
       if (src.journal_name) {
         const parent = { type: 'periodical', title: src.journal_name };
-        if (src.volume !== undefined) parent.volume = src.volume;
-        if (src.number !== undefined) parent.issue = src.number;
+        if (_present(src.volume)) parent.volume = src.volume;
+        if (_present(src.number)) parent.issue = src.number;
         obj.parent = parent;
       }
       break;
@@ -243,14 +263,17 @@ function entryToRefText(entry) {
   switch (entry.type) {
     case 'journal':
       if (src.journal_name)         pieces.push(src.journal_name);
-      if (src.volume !== undefined)  pieces.push(`Vol.${src.volume}`);
-      if (src.number !== undefined)  pieces.push(`No.${src.number}`);
+      if (_present(src.volume))      pieces.push(`Vol.${src.volume}`);
+      if (_present(src.number))      pieces.push(`No.${src.number}`);
       if (src.pages)                 pieces.push(`pp.${src.pages}`);
       break;
 
     case 'conference':
       if (src.proceedings) pieces.push(src.proceedings);
       else if (entry.venue) pieces.push(entry.venue);
+      if (_present(src.volume))        pieces.push(`Vol.${src.volume}`);
+      if (_present(src.number))        pieces.push(`No.${src.number}`);
+      if (_present(src.report_number)) pieces.push(String(src.report_number));
       if (entry.location)  pieces.push(entry.location);
       if (src.pages)       pieces.push(`pp.${src.pages}`);
       break;
@@ -364,12 +387,15 @@ function entryToRIS(entry) {
   switch (entry.type) {
     case 'journal':
       f('JO', src.journal_name);
-      if (src.volume !== undefined) f('VL', src.volume);
-      if (src.number !== undefined) f('IS', src.number);
+      f('VL', src.volume);
+      f('IS', src.number);
       f('SP', sp); f('EP', ep);
       break;
     case 'conference':
       f('T2', src.proceedings);
+      f('VL', src.volume);
+      f('IS', src.number);
+      f('M1', src.report_number);
       f('SP', sp); f('EP', ep);
       f('PB', entry.organization);
       f('CY', entry.location);
@@ -459,13 +485,16 @@ function entryToCSLJSON(entry) {
   switch (entry.type) {
     case 'journal':
       if (src.journal_name) obj['container-title'] = src.journal_name;
-      if (src.volume !== undefined) obj.volume = String(src.volume);
-      if (src.number !== undefined) obj.issue = String(src.number);
+      if (_present(src.volume)) obj.volume = String(src.volume);
+      if (_present(src.number)) obj.issue = String(src.number);
       if (src.pages) obj.page = src.pages;
       if (src.doi) obj.DOI = src.doi;
       break;
     case 'conference':
       if (src.proceedings)     obj['container-title'] = src.proceedings;
+      if (_present(src.volume))        obj.volume = String(src.volume);
+      if (_present(src.number))        obj.issue = String(src.number);
+      if (_present(src.report_number)) obj.number = String(src.report_number);
       if (src.pages)           obj.page = src.pages;
       if (entry.organization)  obj.publisher = entry.organization;
       if (entry.location)      obj['publisher-place'] = entry.location;

@@ -18,6 +18,14 @@ pytest -v
 
 When modifying `build.py`, verify that all tests continue to pass.
 
+Tests for `static/export.js` live in `tests/js/` and use Node's built-in `node:test` (no extra packages).
+They run from `pytest` through `tests/test_export_js.py` and are skipped when the `node` command is not available.
+To run them with Node alone:
+
+```bash
+node --test tests/js/*.test.js
+```
+
 ## Local build verification
 
 ```bash

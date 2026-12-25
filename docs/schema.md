@@ -68,6 +68,39 @@ source:
   pages: "1-123 -- 1-124"
 ```
 
+`source` に書けるフィールド：
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `proceedings` | string | 論文集・予稿集の名前 |
+| `volume` | number / string | 巻（例: `126`、`"2026-SE-223"`） |
+| `number` | number / string | 号（例: `282`） |
+| `report_number` | string | 報告番号（例: `"SS2026-37"`） |
+| `pages` | string | ページ |
+
+`volume`・`number`・`report_number` は任意です。研究会の発表（信学技報・情報処理学会研究報告など）のように巻・号・報告番号がある場合に使います。
+詳細ページでは「巻・号」「報告番号」として表示し、各エクスポート形式にも出力します。
+
+```yaml
+# 信学技報, vol.126, no.282, SS2026-37, pp.1-6
+source:
+  proceedings: "信学技報"
+  volume: 126
+  number: 282
+  report_number: "SS2026-37"
+  pages: "1-6"
+
+# 情報処理学会研究報告 Vol.2026-SE-223, No.38, pp.1-8
+source:
+  proceedings: "情報処理学会研究報告"
+  volume: "2026-SE-223"
+  number: 38
+  pages: "1-8"
+```
+
+巻・号・報告番号を `proceedings` の文字列にまとめて書く書き方（`proceedings: "信学技報, vol.126, no.282, SS2026-37"`）もそのまま使えます。
+ただしその場合、エクスポートでは巻・号が論文集名の一部として出力されます。
+
 ### `journal`（国内論文誌・国際論文誌）
 
 | フィールド | 型 | 説明 |

@@ -68,6 +68,39 @@ source:
   pages: "1-123 -- 1-124"
 ```
 
+Fields available in `source`:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `proceedings` | string | Name of the proceedings |
+| `volume` | number / string | Volume (e.g. `126`, `"2026-SE-223"`) |
+| `number` | number / string | Issue number (e.g. `282`) |
+| `report_number` | string | Report number (e.g. `"SS2026-37"`) |
+| `pages` | string | Pages |
+
+`volume`, `number` and `report_number` are optional. Use them for workshop reports that have a volume, issue and report number (e.g. IEICE Technical Reports, IPSJ SIG Technical Reports).
+They are shown as "Vol./No." and "Report No." on the detail page and included in every export format.
+
+```yaml
+# IEICE Technical Report, vol.126, no.282, SS2026-37, pp.1-6
+source:
+  proceedings: "IEICE Technical Report"
+  volume: 126
+  number: 282
+  report_number: "SS2026-37"
+  pages: "1-6"
+
+# IPSJ SIG Technical Report, Vol.2026-SE-223, No.38, pp.1-8
+source:
+  proceedings: "IPSJ SIG Technical Report"
+  volume: "2026-SE-223"
+  number: 38
+  pages: "1-8"
+```
+
+Writing the volume, issue and report number inside the `proceedings` string (`proceedings: "IEICE Technical Report, vol.126, no.282, SS2026-37"`) still works.
+In that case, exports output them as part of the proceedings name.
+
 ### `journal`
 
 | Field | Type | Description |

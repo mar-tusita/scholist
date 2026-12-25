@@ -5,9 +5,31 @@
 
 ## [Unreleased]
 
+### 追加
+
+- `conference` の `source` に `volume`（巻）・`number`（号）・`report_number`（報告番号）を追加（#4）。研究会の発表（信学技報・情報処理学会研究報告など）の巻・号・報告番号を構造化して書ける。いずれも任意で、`proceedings` にまとめて書く従来の書き方もそのまま使える
+  - 詳細ページ：「巻・号」（片方だけでも表示）・「報告番号」の行を表示
+  - 参考文献テキスト：`論文集, Vol.X, No.Y, 報告番号, 開催地, pp.P1-P2` の順に出力
+  - BibTeX：`volume`・`number` に出力し、`report_number` は `note` の先頭に追記
+  - Hayagriva：`parent.volume`・`parent.issue`・`parent.serial-number.serial`
+  - RIS：`VL`・`IS`・`M1`
+  - CSL-JSON：`volume`・`issue`・`number`
+
+### 修正
+
+- BibTeX エクスポートで、数字でない `volume`・`number`（例: `2026-SE-223`）を `{}` で囲まずに出力し、不正な BibTeX になっていた問題を修正
+- BibTeX エクスポートで、`report` の `number` が 2 回（うち 1 回は `{}` なし）出力されていた問題を修正
+- `volume`・`number` が空（`null`）のとき、エクスポートに `null` などが出ないようにした
+
 ### ドキュメント
 
 - CHANGELOG の相対リンク（`docs/update.md`）を絶対 URL に修正。GitHub Release のリリースノートでリンクが切れていた。`docs/development.md` に、CHANGELOG のリンクは絶対 URL で書くことを追記
+- `docs/schema.md` / `docs/en/schema.md`：`conference` の `source` のフィールド表と、研究会の発表の書き方の例を追加
+- `docs/development.md` / `docs/en/development.md`：`static/export.js` のテスト（`tests/js/`）の実行方法を追記
+
+### テスト
+
+- `static/export.js` のテストを追加（`tests/js/export.test.js`、Node 標準の `node:test`）。conference の巻・号・報告番号と、上記の BibTeX の修正を各エクスポート形式で確かめる。`pytest` から `tests/test_export_js.py` 経由で実行し、`node` がない環境では skip する
 
 ## [0.6.2] - 2026-12-14
 

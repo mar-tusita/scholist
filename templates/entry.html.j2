@@ -110,6 +110,14 @@
           {% if entry.source.proceedings %}
           <tr><th data-i18n="detail.proceedings">論文集</th><td>{{ entry.source.proceedings }}</td></tr>
           {% endif %}
+          {% set has_vol = entry.source.volume is defined and entry.source.volume is not none and entry.source.volume|string|trim != '' %}
+          {% set has_no = entry.source.number is defined and entry.source.number is not none and entry.source.number|string|trim != '' %}
+          {% if has_vol or has_no %}
+          <tr><th data-i18n="detail.vol_no">巻・号</th><td>{% if has_vol %}Vol.{{ entry.source.volume }}{% endif %}{% if has_vol and has_no %}, {% endif %}{% if has_no %}No.{{ entry.source.number }}{% endif %}</td></tr>
+          {% endif %}
+          {% if entry.source.report_number %}
+          <tr><th data-i18n="detail.conf_report_number">報告番号</th><td>{{ entry.source.report_number }}</td></tr>
+          {% endif %}
           {% if entry.source.pages %}
           <tr><th data-i18n="detail.pages">ページ</th><td>{{ entry.source.pages }}</td></tr>
           {% endif %}

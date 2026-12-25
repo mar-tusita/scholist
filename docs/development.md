@@ -18,6 +18,14 @@ pytest -v
 
 `build.py` を変更するときは、テストが引き続き通ることを確認してください。
 
+`static/export.js` のテストは `tests/js/` に Node 標準の `node:test` で書いてあります（外部パッケージ不要）。
+`pytest` から `tests/test_export_js.py` 経由で実行され、`node` コマンドがない環境では skip されます。
+Node だけで実行する場合：
+
+```bash
+node --test tests/js/*.test.js
+```
+
 ## ローカルビルドの確認
 
 ```bash
