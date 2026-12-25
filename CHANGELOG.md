@@ -30,6 +30,7 @@
 ### テスト
 
 - `static/export.js` のテストを追加（`tests/js/export.test.js`、Node 標準の `node:test`）。conference の巻・号・報告番号と、上記の BibTeX の修正を各エクスポート形式で確かめる。`pytest` から `tests/test_export_js.py` 経由で実行し、`node` がない環境では skip する
+- CI でインポーターのテスト（`tests/test_import.py`）がまるごと skip されていた問題を修正（#7）。`requirements-dev.txt` が `requirements-tools.txt`（`bibtexparser`）を読み込むようにし、`bibtexparser` がないときに skip するのを BibTeX のテストだけに絞った
 
 ## [0.6.2] - 2026-12-14
 

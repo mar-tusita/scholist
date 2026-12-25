@@ -6,7 +6,7 @@
 pip install -r requirements-dev.txt
 ```
 
-`requirements.txt`（本番依存）に加えて `pytest` がインストールされます。
+`requirements-tools.txt`（本番依存とインポーター用の `bibtexparser`）に加えて `pytest` がインストールされます。
 
 ## テストの実行
 
@@ -45,7 +45,7 @@ python build.py
 | `tests/` | pytest テストスイート |
 | `pyproject.toml` | バージョン・pytest 設定 |
 | `requirements.txt` | 本番依存（PyYAML, Jinja2） |
-| `requirements-dev.txt` | 開発依存（pytest） |
+| `requirements-dev.txt` | 開発依存（`requirements-tools.txt` + pytest） |
 
 ## リリース手順
 

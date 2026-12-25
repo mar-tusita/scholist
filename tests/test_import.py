@@ -159,10 +159,17 @@ class TestHayagrivaMisc:
 
 # ---- BibTeX (bibtexparser が必要) ----
 
-bibtexparser = pytest.importorskip('bibtexparser',
-                                    reason='bibtexparser が未インストール')
+# モジュールレベルの importorskip はファイル全体を skip させてしまうので使わない。
+# bibtexparser がないときは BibTeX のテストクラスだけを skip する。
+try:
+    import bibtexparser  # noqa: F401
+    from importers.bibtex import BibTeXImporter
+    HAS_BIBTEXPARSER = True
+except ImportError:
+    HAS_BIBTEXPARSER = False
 
-from importers.bibtex import BibTeXImporter
+requires_bibtexparser = pytest.mark.skipif(not HAS_BIBTEXPARSER,
+                                           reason='bibtexparser が未インストール')
 
 BIBTEX_JOURNAL = r"""
 @article{yamada2023journal,
@@ -223,6 +230,7 @@ def _load_bib_str(bib_str: str):
         os.unlink(name)
 
 
+@requires_bibtexparser
 class TestBibTeXJournal:
     def setup_method(self):
         self.entries, self.warnings = _load_bib_str(BIBTEX_JOURNAL)
@@ -255,6 +263,7 @@ class TestBibTeXJournal:
         assert self.e['url'] == 'https://doi.org/10.xxxx/sample'
 
 
+@requires_bibtexparser
 class TestBibTeXConference:
     def setup_method(self):
         self.entries, _ = _load_bib_str(BIBTEX_CONFERENCE)
@@ -274,6 +283,7 @@ class TestBibTeXConference:
         assert self.e['location'] == 'Tokyo'
 
 
+@requires_bibtexparser
 class TestBibTeXThesis:
     def setup_method(self):
         self.entries, _ = _load_bib_str(BIBTEX_THESIS)
@@ -289,6 +299,7 @@ class TestBibTeXThesis:
         assert self.e['source']['institution'] == 'University of Example'
 
 
+@requires_bibtexparser
 class TestBibTeXUnmapped:
     def setup_method(self):
         self.entries, self.warnings = _load_bib_str(BIBTEX_MISC_UNMAPPED)

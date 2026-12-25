@@ -6,7 +6,7 @@
 pip install -r requirements-dev.txt
 ```
 
-This installs `pytest` in addition to the production dependencies.
+This installs `pytest` in addition to `requirements-tools.txt` (the production dependencies plus `bibtexparser` for the importer).
 
 ## Running tests
 
@@ -45,7 +45,7 @@ Open `public/index.html` in a browser to verify behavior.
 | `tests/` | pytest test suite |
 | `pyproject.toml` | Version and pytest configuration |
 | `requirements.txt` | Production dependencies (PyYAML, Jinja2) |
-| `requirements-dev.txt` | Development dependencies (pytest) |
+| `requirements-dev.txt` | Development dependencies (`requirements-tools.txt` + pytest) |
 
 ## Release procedure
 
